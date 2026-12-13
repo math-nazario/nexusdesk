@@ -1,5 +1,18 @@
 chamados = []
 
+def exibir_menu():
+    print('\n------- NEXUSDESK CLI -------')
+    print('1. Registrar chamado')
+    print('2. Listar chamados')
+    print('0. Sair')
+
+def validar_opcao_menu():
+    while True:
+        opcao = input('\nSelecione uma opção (0-2): ').strip()
+        if opcao in ['0', '1', '2']:
+            return opcao
+        print('\nOpção inválida. Por favor, tente novamente.')
+
 def validar_campo_obrigatorio(mensagem_entrada, mensagem_erro):
     while True:
         valor = input(mensagem_entrada).strip()
@@ -16,9 +29,9 @@ def validar_campo_prioridade():
 
     while True:
         try:
-            prioridade = int(input('Selecione a prioridade (1-3): '))
+            prioridade = int(input('\nSelecione a prioridade (1-3): '))
         except ValueError:
-            print('Entrada inválida. Por favor, insira um número inteiro.')
+            print('\nEntrada inválida. Por favor, insira um número inteiro.')
             continue
 
         if prioridade == 1:
@@ -28,32 +41,32 @@ def validar_campo_prioridade():
         elif prioridade == 3:
             return 'Alta'
         else:
-            print('Prioridade inválida. Tente novamente.')
+            print('\nPrioridade inválida. Tente novamente.')
 def registrar_chamado():
     while True:
         chamado = {
-            'cliente': validar_campo_obrigatorio('Informe o nome do cliente: ', 'O campo cliente é obrigatório. Por favor, insira um nome válido.'),
-            'titulo': validar_campo_obrigatorio('Informe o título do chamado: ', 'O campo título é obrigatório. Por favor, insira um título válido.'),
-            'descricao': validar_campo_obrigatorio('Informe a descrição do chamado: ', 'O campo descrição é obrigatória. Por favor, insira uma descrição válida.'),
+            'cliente': validar_campo_obrigatorio('\nInforme o nome do cliente: ', 'O campo cliente é obrigatório. Por favor, insira um nome válido.'),
+            'titulo': validar_campo_obrigatorio('\nInforme o título do chamado: ', 'O campo título é obrigatório. Por favor, insira um título válido.'),
+            'descricao': validar_campo_obrigatorio('\nInforme a descrição do chamado: ', 'O campo descrição é obrigatória. Por favor, insira uma descrição válida.'),
             'prioridade': validar_campo_prioridade(),
             'status': 'Aberto'
         }
         chamados.append(chamado)
         print('\nRegistrando chamado...')
-        print('Chamado registrado com sucesso!\n')
+        print('Chamado registrado com sucesso!')
 
         while True:
-            opcao = input('Deseja registrar outro chamado? (S/N): ').strip().lower()
+            opcao = input('\nDeseja registrar outro chamado? (S/N): ').strip().lower()
             if opcao == 's':
                 break
             elif opcao == 'n':
                 return
             else:
-                print('Opção inválida. Por favor, digite "S" para sim ou "N" para não.')
+                print('\nOpção inválida. Por favor, digite "S" para sim ou "N" para não.')
 
 def listar_chamados():
     if not chamados:
-        print('Nenhum chamado registrado.')
+        print('\nNenhum chamado registrado.')
         return
 
     print('\n------- LISTA DE CHAMADOS -------')
@@ -64,11 +77,19 @@ def listar_chamados():
         print(f'Prioridade: {chamado["prioridade"]}')
         print(f'Status: {chamado["status"]}')
         print('-' * 40)
-    print(f'Total de chamados registrados: {len(chamados)}')
+    print(f'\nTotal de chamados registrados: {len(chamados)}')
 
-print('=' * 40)
-print('         NEXUSDESK CLI')
-print('=' * 40)
+def main():
+    while True:
+        exibir_menu()
+        opcao = validar_opcao_menu()
+        if opcao == '1':
+            registrar_chamado()
+        elif opcao == '2':
+            listar_chamados()
+        elif opcao == '0':
+            print('\nSaindo do programa...\n')
+            break
 
-registrar_chamado()
-listar_chamados()
+if __name__ == '__main__':
+    main()
